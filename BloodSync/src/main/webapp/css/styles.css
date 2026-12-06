@@ -1,0 +1,1074 @@
+
+:root {
+  /* Primary Healthcare Red */
+  --primary-color: #f02d41; /* Premium, bright red */
+  --primary-dark: #cc2536; /* Darker red for hover/active */
+  --primary-light: #ff6e7a; /* Lighter tint for subtle areas */
+  --primary-rgba: rgba(240, 45, 65, 0.1); /* Very subtle primary background */
+
+  /* Primary Branding & Accent Colors */
+  --secondary-color: #2c3e50; /* Deep dark navy for typography/background */
+  --secondary-dark: #1a252f; /* Even darker navy for extreme contrast */
+  --accent-color: #3498db; /* Blue accent for informational alerts */
+
+  /* Neutral Typography & Backgrounds */
+  --text-main: #333333; /* Dark gray for main text */
+  --text-muted: #7f8c8d; /* Muted gray for subtitles */
+  --bg-light: #fefefe; /* Pure white background */
+  --bg-secondary: #f4f7f6; /* Very light gray for section backgrounds */
+
+  /* Utility Colors */
+  --white: #ffffff;
+  --black: #000000;
+  --border-color: #eaeaea; /* Universal light border */
+  --shadow-color: rgba(0, 0, 0, 0.05); /* Soft, universal shadow rgba */
+
+  /* UI/UX Utility Variables */
+  --font-family: "Poppins", sans-serif;
+  --base-font-size: 16px;
+  --border-radius: 12px; /* Modern, soft corners */
+  --border-radius-pill: 50px; /* Pill shape for buttons/badges */
+  --transition: all 0.3s ease; /* Default smooth transition */
+
+  /* Glassmorphism/Layering Effects */
+  --backdrop-filter: blur(10px);
+  --shadow-sm: 0 2px 4px var(--shadow-color);
+  --shadow-md: 0 4px 8px var(--shadow-color);
+  --shadow-lg: 0 10px 20px var(--shadow-color);
+
+  /* Spacing Scale */
+  --spacing-xs: 0.5rem;
+  --spacing-sm: 1rem;
+  --spacing-md: 1.5rem;
+  --spacing-lg: 2rem;
+  --spacing-xl: 3rem;
+  --section-padding: 6rem 0; /* Standard padding for large sections */
+}
+
+/* --- Global Reset & Base Styles --- */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box; /* Crucial for proper layout calculations */
+}
+
+html {
+  font-size: var(--base-font-size);
+  scroll-behavior: smooth; /* Smooth scrolling for all anchor links */
+  overflow-x: hidden; /* Prevents unwanted horizontal scrolling issues */
+}
+
+body {
+  font-family: var(--font-family);
+  background-color: var(--bg-light);
+  color: var(--text-main);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased; /* High-quality text rendering on webkit browsers */
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+  transition: var(--transition);
+}
+
+ul {
+  list-style: none; /* Reset standard list styling */
+}
+
+img {
+  max-width: 100%;
+  height: auto; /* Basic responsive image rule */
+}
+
+/* --- Global Layout Utilities --- */
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 var(--spacing-lg);
+}
+
+.section {
+  padding: var(--section-padding);
+}
+
+.text-center {
+  text-align: center;
+}
+
+/* Global BG and Text Utilities */
+.bg-light {
+  background-color: var(--bg-secondary);
+}
+.bg-primary {
+  background-color: var(--primary-color);
+}
+.bg-navy {
+  background-color: var(--secondary-color);
+}
+.text-light {
+  color: var(--white);
+}
+.text-primary {
+  color: var(--primary-color);
+}
+
+/* --- Typography Utilities --- */
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-weight: 600;
+  color: var(--secondary-color);
+  margin-bottom: var(--spacing-sm);
+}
+
+h1 {
+  font-size: 3rem;
+}
+h2 {
+  font-size: 2.5rem;
+}
+h3 {
+  font-size: 1.8rem;
+}
+h4 {
+  font-size: 1.5rem;
+}
+
+p {
+  margin-bottom: var(--spacing-md);
+  color: var(--text-muted);
+}
+
+/* --- Section Header (Premium Title Block) --- */
+.section-header {
+  max-width: 700px;
+  margin: 0 auto 4rem auto;
+}
+
+.section-subtitle {
+  display: inline-block;
+  color: var(--primary-color);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  margin-bottom: var(--spacing-xs);
+}
+
+.section-title {
+  margin-bottom: var(--spacing-sm);
+}
+
+.section-description {
+  font-size: 1.1rem;
+  color: var(--text-muted);
+}
+
+/* --- Button Styles: Premium & Reactive --- */
+/* Global styling for all four button types: Primary, Secondary, Light, Text */
+.btn-primary,
+.btn-secondary,
+.btn-light,
+.btn-text {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.75rem 1.5rem;
+  border-radius: var(--border-radius-pill);
+  font-weight: 500;
+  transition: var(--transition);
+  border: none;
+  cursor: pointer;
+  text-align: center;
+}
+
+/* Spacing and subtle styling for icons within buttons */
+.btn-primary i,
+.btn-secondary i,
+.btn-light i {
+  margin-left: 0.5rem;
+  font-size: 0.9rem;
+}
+
+/* Primary Button: Solid Red Gradient, Light Text */
+.btn-primary {
+  background: linear-gradient(
+    135deg,
+    var(--primary-color) 0%,
+    var(--primary-light) 100%
+  );
+  color: var(--white);
+}
+
+/* Interaction: Darken gradient, lift up, add large shadow */
+.btn-primary:hover {
+  background: linear-gradient(
+    135deg,
+    var(--primary-dark) 0%,
+    var(--primary-color) 100%
+  );
+  box-shadow: var(--shadow-lg);
+  transform: translateY(-2px);
+}
+
+/* Secondary Button: Clean White, Lighter Border, Primary Text */
+.btn-secondary {
+  background: var(--white);
+  color: var(--primary-color);
+  border: 1px solid var(--border-color);
+}
+
+/* Interaction: Darken border, lift up, subtle shadow */
+.btn-secondary:hover {
+  background: var(--gray-100);
+  border-color: #d8d8d8;
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-md);
+}
+
+/* Light Button: Special 'Pill' Button (Light Gray/Border, Primary Text) */
+/*.btn-light {
+  background: var(--gray-100);
+  color: var(--primary-color);
+  border: 1px solid var(--border-color);
+}
+
+/* Interaction: Lift up, subtle shadow */
+/*.btn-light:hover {
+  background: var(--gray-200);
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-md);
+}*/
+.btn-light {
+  background: var(--white);
+  color: var(--primary-color);
+  border: 1px solid var(--border-color);
+}
+
+.btn-light:hover {
+  background: #f5f5f5;
+  color: var(--primary-dark);
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-md);
+}
+/* Text Button: Minimal (Transparent background, Main text) */
+.btn-text {
+  color: var(--text-main);
+  background: transparent;
+}
+
+/* Interaction: Underline, turn to primary text */
+.btn-text:hover {
+  color: var(--primary-color);
+  text-decoration: underline;
+}
+
+/* Large Button Modifier */
+.btn-lg {
+  padding: 1rem 2.2rem;
+  font-size: 1.1rem;
+}
+
+/* --- Header / Navbar --- */
+.navbar {
+  position: absolute; /* Place over the hero section */
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 80px;
+  background-color: transparent; /* Initially transparent for premium overlay */
+  display: flex;
+  align-items: center;
+  z-index: 1000; /* Must be high enough to float above hero animations */
+  transition: var(--transition);
+}
+
+/* Interaction: Apply background and shadow when the page is scrolled */
+.navbar.scrolled {
+  background-color: rgba(255, 255, 255, 0.95);
+  backdrop-filter: var(--backdrop-filter);
+  height: 70px;
+  box-shadow: var(--shadow-md);
+  position: fixed; /* Stick to the top of the viewport */
+}
+
+/* Fix for logo, menu links, and icons: Turn white when on transparent bg */
+.navbar:not(.scrolled) .logo,
+.navbar:not(.scrolled) .nav-menu a,
+.navbar:not(.scrolled) .nav-menu a::after,
+.navbar:not(.scrolled) .mobile-menu-btn {
+  color: var(--white);
+}
+
+/* Fixed spacing and alignment in navbar container */
+.navbar .container {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+}
+
+.logo {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--secondary-color);
+  display: flex;
+  align-items: center;
+}
+
+.logo i {
+  color: var(--primary-color);
+  margin-right: var(--spacing-xs);
+  font-size: 1.8rem;
+}
+
+.nav-menu {
+  display: flex;
+  gap: var(--spacing-lg);
+}
+
+.nav-menu a {
+  font-weight: 500;
+  color: var(--text-main);
+  position: relative; /* Base for animated underline */
+}
+
+/* Animated Underline Effect for Nav Links */
+.nav-menu a::after {
+  content: "";
+  position: absolute;
+  bottom: -5px;
+  left: 0;
+  width: 0%;
+  height: 2px;
+  background-color: var(--primary-color);
+  transition: var(--transition);
+}
+
+/* Interaction: Highlight and animate underline */
+.nav-menu a:hover,
+.nav-menu a.active {
+  color: var(--primary-color);
+}
+
+.nav-menu a.active::after,
+.nav-menu a:hover::after {
+  width: 100%;
+}
+
+.nav-btns {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-sm);
+}
+
+/* Mobile Menu Button - initially hidden */
+.mobile-menu-btn {
+  display: none;
+  font-size: 1.5rem;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  color: var(--secondary-color);
+}
+
+/* Mobile Menu Panel - fixed/full-screen when active */
+.mobile-menu {
+  position: fixed;
+  top: 80px;
+  left: -100%; /* Initially hidden off-screen to the left */
+  width: 100%;
+  height: calc(100vh - 80px);
+  background-color: var(--white);
+  z-index: 999; /* Below the main fixed header */
+  padding: var(--spacing-xl) var(--spacing-lg);
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-md);
+  transition: var(--transition);
+}
+
+/* Correction for top positioning when the navbar is scrolled and sticked */
+.navbar.scrolled + .mobile-menu {
+  top: 70px;
+  height: calc(100vh - 70px);
+}
+
+/* Interaction: Reveal the panel */
+.mobile-menu.active {
+  left: 0;
+}
+
+.mobile-menu a {
+  font-size: 1.2rem;
+  font-weight: 500;
+  color: var(--text-main);
+}
+
+/* Interaction: Highlight and use Primary button styling for the specific link */
+.mobile-menu a:hover,
+.mobile-menu a.btn-primary:hover {
+  color: var(--primary-color);
+}
+
+/* Ensure mobile menu doesn't show standard primary button styles, just the hover highlight */
+.mobile-menu a.btn-primary {
+  display: inline-block;
+  align-items: center;
+  justify-content: center;
+  padding: 0.75rem 1.5rem;
+  background: transparent;
+  border-radius: var(--border-radius-pill);
+  color: var(--text-main);
+}
+
+/* --- Hero Section: Primary Headline & Animations --- */
+.hero {
+  padding: 160px 0 100px 0; /* Extra top padding fornavbar overlay */
+  background: linear-gradient(
+    135deg,
+    #161e27 0%,
+    var(--secondary-dark) 100%
+  ); /* Deep Navy Gradient background */
+  position: relative; /* Base for blood drop positioning */
+  overflow: hidden; /* Important for containing large animated drop shapes */
+}
+
+/* Main hero grid: Split in half on desktop */
+.hero .container {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  gap: var(--spacing-xl);
+  position: relative; /* Base for layering effects */
+  z-index: 5; /* Sit above any subtle hero background effects */
+}
+
+/* Fix headline colors for dark background */
+.hero-title,
+.hero-subtitle {
+  color: var(--white);
+}
+
+.hero-title {
+  font-size: 4rem;
+  line-height: 1.1;
+  margin-bottom: var(--spacing-md);
+}
+
+.hero-subtitle {
+  font-size: 1.2rem;
+  color: var(--white); /* White text for subtitle on navy background */
+  opacity: 0.9; /* Slight decrease in opacity for muted effect */
+  margin-bottom: var(--spacing-xl);
+}
+
+.hero-btns {
+  display: flex;
+  gap: var(--spacing-sm);
+}
+
+.hero-visual {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+/* .hero-img {
+  position: relative;
+  z-index: 2; /* Sit above the blood drop animations */
+/* max-width: 100%; Special, larger size on desktop */
+/* } */
+
+.hero-img {
+  position: relative;
+  z-index: 2;
+  max-width: 120%;
+  transform: translateX(100px);
+}
+
+@media (max-width: 768px) {
+  .hero-img {
+    transform: none;
+  }
+}
+
+/* --- Fixed Blood Drop & Wave Animation Block --- */
+.blood-drop-animation {
+  position: absolute;
+  width: 300px;
+  height: 300px;
+  z-index: 1; /* Layer between background and image visual */
+  /* center this block roughly behind the visual area */
+  top: 15%;
+  left: 15%;
+}
+
+/* The primary blood drop: Floating (Up/Down) */
+.blood-drop-animation .drop {
+  width: 100px;
+  height: 100px;
+  background-color: var(--primary-color);
+  border-radius: 50% 50% 50% 0; /* Correct 'teardrop' shape */
+  transform: rotate(-45deg); /* Rotate into vertical drop shape */
+  position: absolute;
+  top: 20%;
+  left: 35%;
+  animation: dropFloat 4s ease-in-out infinite; /* Perform float only */
+}
+
+/* The underlying pulsing wave: Subtle pulsing below the drop */
+.blood-drop-animation .wave {
+  width: 150px;
+  height: 150px;
+  background-color: rgba(
+    240,
+    45,
+    65,
+    0.15
+  ); /* Subtler, translucent primary color */
+  border-radius: 50%; /* Pure circle */
+  position: absolute;
+  top: 40%; /* Positioned lower than the drop */
+  left: 25%;
+  animation: wavePulse 3s ease-in-out infinite; /* Perform pulse only */
+}
+
+/* Keyframes for Drop Float: A clean, soft up-and-down movement */
+@keyframes dropFloat {
+  0% {
+    transform: translate(0, 0) rotate(-45deg);
+  }
+  50% {
+    transform: translate(0, 20px) rotate(-45deg);
+  }
+  100% {
+    transform: translate(0, 0) rotate(-45deg);
+  }
+}
+
+/* Keyframes for Wave Pulse: Subtle scaling and opacity change */
+@keyframes wavePulse {
+  0%,
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+  50% {
+    transform: scale(1.1);
+    opacity: 0.7;
+  }
+}
+
+/* --- Statistics Section: Premium Stat Cards --- */
+.stats-section {
+  padding: var(--spacing-xl) 0;
+  background: var(--bg-secondary);
+}
+
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: var(--spacing-lg);
+}
+
+.stat-card {
+  background: var(--white);
+  padding: var(--spacing-xl) var(--spacing-lg);
+  border-radius: var(--border-radius-lg);
+  text-align: center;
+  box-shadow: var(--shadow-sm);
+  transition: var(--transition);
+}
+
+/* Interaction: Highlight card on hover */
+.stat-card:hover {
+  box-shadow: var(--shadow-lg);
+  transform: translateY(-5px);
+}
+
+.stat-icon {
+  font-size: 2.5rem;
+  color: var(--primary-color);
+  margin-bottom: var(--spacing-sm);
+}
+
+.stat-number {
+  font-size: 2.8rem;
+  font-weight: 700;
+  color: var(--secondary-color);
+  margin-bottom: var(--spacing-xs);
+}
+
+.stat-label {
+  font-size: 1rem;
+  color: var(--text-muted);
+  font-weight: 500;
+  margin-bottom: 0;
+}
+
+/* --- Why Donate Section: Grid of Benefits --- */
+.benefits-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: var(--spacing-lg);
+}
+
+.benefit-card {
+  background: var(--white);
+  padding: var(--spacing-lg);
+  border-radius: var(--border-radius);
+  border: 1px solid var(--border-color);
+  transition: var(--transition);
+}
+
+/* Interaction: Accent border, subtle shadow on hover */
+.benefit-card:hover {
+  border-color: var(--primary-light);
+  box-shadow: var(--shadow-md);
+  transform: translateY(-3px);
+}
+
+.benefit-icon {
+  font-size: 2rem;
+  color: var(--primary-color);
+  margin-bottom: var(--spacing-sm);
+}
+
+/* --- Blood Groups Section: List of Groups with Compatibility --- */
+.blood-groups-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: var(--spacing-lg);
+}
+
+.blood-group-card {
+  background: var(--white);
+  padding: var(--spacing-lg);
+  border-radius: var(--border-radius);
+  box-shadow: var(--shadow-sm);
+  position: relative; /* Base for side bar positioning */
+  overflow: hidden; /* Contains the side bar */
+}
+
+.blood-group-card h3 {
+  font-size: 2rem;
+  font-weight: 700;
+  color: var(--primary-color);
+  margin-bottom: var(--spacing-sm);
+}
+
+/* Interaction: Special thick primary colored left border bar */
+.blood-group-card::before {
+  content: "";
+  position: absolute;
+  width: 10px;
+  height: 100%;
+  top: 0;
+  left: 0;
+  background-color: var(--primary-color);
+}
+
+.blood-group-card p {
+  font-size: 0.95rem;
+  margin-bottom: 0.5rem;
+}
+
+.blood-group-card p:last-child {
+  margin-bottom: 0;
+}
+
+/* --- How It Works Section: 4-step process --- */
+.steps-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: var(--spacing-xl);
+}
+
+.step-card {
+  background: var(--white);
+  padding: 3rem var(--spacing-lg);
+  border-radius: var(--border-radius);
+  border: 1px solid var(--border-color);
+  text-align: center;
+  position: relative; /* Base for step number positioning */
+}
+
+/* Step Number Badge: Floating above card with subtle shadow */
+.step-number {
+  position: absolute;
+  top: -25px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 50px;
+  height: 50px;
+  background: linear-gradient(
+    135deg,
+    var(--primary-color) 0%,
+    var(--primary-light) 100%
+  );
+  color: var(--white);
+  border-radius: 50%;
+  font-size: 1.5rem;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: var(--shadow-md);
+}
+
+.step-icon {
+  font-size: 2.5rem;
+  color: var(--primary-color);
+  margin-bottom: var(--spacing-sm);
+}
+
+/* --- Testimonials Section: Basic Slider and Author Visuals --- */
+.testimonial-slider {
+  max-width: 800px;
+  margin: 0 auto;
+  position: relative; /* Base for slider controls positioning */
+  padding: 0 var(--spacing-xl);
+}
+
+.testimonial-card {
+  background: var(--white);
+  padding: var(--spacing-xl);
+  border-radius: var(--border-radius-lg);
+  box-shadow: var(--shadow-md);
+  position: relative; /* Base for Quote Icon positioning */
+}
+
+/* Pure visual element: Large muted quote icon at top-left */
+.quote-icon {
+  font-size: 2.5rem;
+  color: #ecf0f1; /* Lightest gray for muted quote icon on white */
+  position: absolute;
+  top: var(--spacing-lg);
+  left: var(--spacing-lg);
+}
+
+.testimonial-card p {
+  font-size: 1.1rem;
+  font-style: italic;
+  color: var(--text-muted);
+  margin-bottom: var(--spacing-lg);
+  padding-top: var(--spacing-sm);
+}
+
+/* Author block with Avatar and Details */
+.testimonial-author {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-sm);
+}
+
+.author-avatar {
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.author-info h5 {
+  margin-bottom: 0;
+  font-size: 1.1rem;
+}
+
+.author-info span {
+  font-size: 0.9rem;
+  color: var(--primary-color);
+}
+
+/* Minimal Slider Controls (Requires JavaScript functionality) */
+.slider-controls {
+  display: flex;
+  justify-content: space-between;
+  width: 100%;
+  position: absolute;
+  top: 50%;
+  left: 0;
+  transform: translateY(-50%);
+  z-index: 10;
+}
+
+.prev-btn,
+.next-btn {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background-color: var(--white);
+  border: 1px solid var(--border-color);
+  cursor: pointer;
+  color: var(--secondary-color);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: var(--transition);
+}
+
+/* Interaction: Highlight control button on hover */
+.prev-btn:hover,
+.next-btn:hover {
+  background-color: var(--gray-100);
+  color: var(--primary-color);
+}
+
+/* --- CTA Section: Solid Primary Background & Large Title --- */
+.cta {
+  padding: 8rem 0;
+  background-color: var(--primary-color);
+  color: var(--white);
+}
+
+.cta .container {
+  text-align: center;
+}
+
+/* Correction: Large title and desc to be white on primary bg */
+.cta .section-title,
+.cta .section-description {
+  color: var(--white);
+}
+
+.cta-icon {
+  font-size: 3rem;
+  color: rgba(255, 255, 255, 0.7); /* Translucent white CTA icon */
+  margin-bottom: var(--spacing-sm);
+}
+
+.cta-btns {
+  margin-top: var(--spacing-xl);
+}
+
+/* --- Footer Section: Large Grid & Standard Content --- */
+.footer {
+  background-color: var(--secondary-color);
+  color: #e0e0e0; /* Off-white text for dark footer */
+  padding: 6rem 0 2rem 0;
+}
+
+/* Standard Footer grid layout */
+.footer-grid {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr 1.5fr;
+  gap: var(--spacing-xl);
+  margin-bottom: var(--spacing-xl);
+}
+
+/* Interaction: Highlight footer headings as pure white */
+.footer-col h4 {
+  color: var(--white);
+  margin-bottom: var(--spacing-md);
+}
+
+/* Brand column content (Logo and desc) */
+.brand-col p {
+  font-size: 0.9rem;
+  color: #a0a0a0; /* Gray text for main footer content */
+}
+
+/* Interaction: Accent footer logo as pure white */
+.footer .logo {
+  color: var(--white);
+}
+/* Specific fix: Lighter muted text for descriptive paragraph in footer */
+.brand-col p {
+  font-size: 0.9rem;
+  color: #b0b0b0; /* Lighter shade for muted descriptive text in footer */
+}
+
+/* Social links styling with pure visual hover lift */
+.social-links {
+  display: flex;
+  gap: var(--spacing-sm);
+  margin-top: var(--spacing-md);
+}
+
+.social-links a {
+  width: 35px;
+  height: 35px;
+  border-radius: 50%;
+  background-color: rgba(255, 255, 255, 0.1);
+  color: var(--white);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Interaction: Primary background and slight lift on hover */
+.social-links a:hover {
+  background-color: var(--primary-color);
+  transform: translateY(-2px);
+}
+
+/* Standard Footer column lists styling */
+.links-col ul li {
+  margin-bottom: var(--spacing-xs);
+}
+
+.links-col ul li a {
+  color: #a0a0a0;
+}
+
+/* Interaction: Highlight pure white and subtle lift on hover */
+.links-col ul li a:hover {
+  color: var(--white);
+  padding-left: 5px;
+}
+
+/* Standard Footer contact column visuals */
+.contact-col ul li {
+  display: flex;
+  align-items: start;
+  gap: var(--spacing-sm);
+  margin-bottom: var(--spacing-sm);
+  color: #a0a0a0;
+}
+
+.contact-col ul li i {
+  color: var(--primary-color);
+  margin-top: 3px;
+}
+
+/* Bottom Footer Bar styling */
+.footer-bottom {
+  padding-top: var(--spacing-md);
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  text-align: center;
+  font-size: 0.9rem;
+  color: #a0a0a0;
+}
+
+.footer-bottom p {
+  margin-bottom: 0.5rem;
+}
+
+/* --- Basic Responsive Media Queries --- */
+
+/* Tablet & Smaller Devices (max-width 1024px) */
+@media screen and (max-width: 1024px) {
+  h1 {
+    font-size: 2.8rem;
+  }
+  h2 {
+    font-size: 2.2rem;
+  }
+  .hero .container {
+    grid-template-columns: 1fr;
+    text-align: center;
+  }
+  .hero-btns {
+    justify-content: center;
+  }
+  .hero-visual {
+    order: -1;
+  } /* Visual visual comes before text on mobile/tablet */
+  .hero-img {
+    max-width: 80%;
+  }
+  .hero .blood-drop-animation {
+    display: none;
+  } /* Deactivate floating drop animations */
+
+  /* Standard navbar hides main menu/btns on tablet/mobile */
+  .nav-menu,
+  .nav-btns {
+    display: none;
+  }
+  /* Reveal the hamburger menu button */
+  .mobile-menu-btn {
+    display: block;
+  }
+  /* Make the main container flow relative to contain mobile menu active panel */
+  .navbar .container {
+    position: relative;
+  }
+
+  /* Standard footer grid changes to 2-column on tablet/mobile */
+  .footer-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+/* Mobile Devices (max-width 768px) */
+@media screen and (max-width: 768px) {
+  h1 {
+    font-size: 2.3rem;
+  }
+  h2 {
+    font-size: 1.8rem;
+  }
+  .hero {
+    padding: 120px 0 60px 0;
+  }
+  .hero-subtitle {
+    font-size: 1rem;
+    margin-bottom: var(--spacing-lg);
+  }
+  .btn-lg {
+    padding: 0.75rem 1.8rem;
+    font-size: 1rem;
+  }
+  .hero-btns {
+    flex-direction: column;
+    width: 100%;
+    max-width: 300px;
+    margin: 0 auto var(--spacing-xl) auto;
+  }
+
+  /* Grids collapse to single column on mobile */
+  .stats-grid,
+  .benefits-grid,
+  .blood-groups-grid,
+  .steps-grid,
+  .testimonial-slider,
+  .social-links,
+  .footer-grid {
+    grid-template-columns: 1fr;
+  }
+  .stat-number {
+    font-size: 2.3rem;
+  }
+}
+
+/* --- Global Performance Animations: High-Performance Fade-Ins --- */
+/* High-Performance base definition using translate3d and will-change */
+@keyframes fadeInUpPerformance {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 20px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+/* The standard global Performance animation class */
+.fade-in-perf {
+  animation: fadeInUpPerformance 1s ease-out; /* Use ease-out for softer finish */
+  will-change:
+    transform, opacity; /* Important performance hint for modern browsers */
+}
+
+/* Minimal Scroll Reveal helper class, triggered by main.js */
+[data-sr] {
+  opacity: 0;
+  transform: translate3d(0, 20px, 0);
+  transition:
+    opacity 0.6s ease-out,
+    transform 0.6s ease-out;
+  will-change: transform, opacity;
+  visibility: hidden;
+}
+
+[data-sr].sr-visible {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+  visibility: visible;
+}
